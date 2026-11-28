@@ -259,7 +259,7 @@ Attach `AbdulHannanGit/saadhashmani-theme` and `AbdulHannanGit/saadhashmani-demo
 
 ```
 You are continuing work on the Saad Hashmani WordPress theme (live at saadhashmani.com).
-Before doing anything, read HANDOFF.md in AbdulHannanGit/claude (a copy is at docs/HANDOFF.md in AbdulHannanGit/saadhashmani-theme). It covers the architecture, conventions, release process, test setup and open items.
+Before doing anything, read HANDOFF.md from AbdulHannanGit/claude, branch claude/brave-dirac-iqodte (a copy is at docs/HANDOFF.md on the same branch of AbdulHannanGit/saadhashmani-theme; fetch that branch if it isn't merged). It covers the architecture, conventions, release process, test setup and open items.
 
 Key rules:
 - Theme repo: AbdulHannanGit/saadhashmani-theme (default branch master, currently v3.2.0). Demo media repo: AbdulHannanGit/saadhashmani-demo-media (main).
