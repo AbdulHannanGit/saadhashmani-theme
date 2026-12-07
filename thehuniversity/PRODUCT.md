@@ -35,9 +35,9 @@ Courses listed on the current site: Amazon Private Label, Amazon Wholesale, Cryp
 Features: 100+ video courses, daily live sessions, community, aptitude tests, cancel anytime.
 Stated pricing: "$20/month forever"; courses free in Pakistan (per the FAQ).
 Open decisions (to confirm with the owner before the live site, not invented here):
-- Member count is stated two ways on the current page: "300,000+ members" and "200,000+ students". Use one confirmed figure.
+- Member count: confirmed by the owner as "300,000+" (the live page also says "200,000+ students" in one place; the new site uses 300,000+ only).
 - Income and instructor claims ("earn $10k/month", "millionaire coaches/mentors") and the funding claims in the FAQ need the owner's confirmation and sit beside the disclaimer. The redesign should not make earnings promises beyond what he can support.
-- Whether the "Learn Quran" and "Professions" sections stay in the menu, and the exact sign-up and login URLs.
+- Menu: the owner chose to keep none of the old entries (New Information, Professions, Live Sessions, Learn Quran). The new menu is Courses, Pricing, FAQ, Log in, Sign up. Live sessions stay described on the page as a feature. Sign-up is https://thehuniversity.com/plans/reg/, login https://thehuniversity.com/login/.
 
 ## Brand Commitments
 
