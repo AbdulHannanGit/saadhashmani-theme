@@ -127,11 +127,27 @@ function sh_resolve_card($c) {
     ];
 }
 
+/**
+ * Testimonial cards for the two scrolling columns. With fewer than 12 cards each column would run out and
+ * show gaps while it scrolls, so both columns then carry every card (the right one starts half way round).
+ */
+function sh_receipt_columns($rc) {
+    $left = array_map('sh_resolve_card', (array) ($rc['testimonials_left'] ?? []));
+    $right = array_map('sh_resolve_card', (array) ($rc['testimonials_right'] ?? []));
+    $all = array_merge($left, $right);
+    if (!$all || count($all) >= 12) return ['left' => $left, 'right' => $right];
+    $half = (int) ceil(count($all) / 2);
+    $rot = array_merge(array_slice($all, $half), array_slice($all, 0, $half));
+    foreach ($rot as $k => $c) $rot[$k]['dup'] = true;
+    return ['left' => $all, 'right' => $rot];
+}
+
 /** Everything the front-page templates print. Built once per request. */
 function sh_view_data() {
     static $v = null;
     if ($v !== null) return $v;
     $s = sh_settings();
+    $wom_cols = sh_receipt_columns($s['receipts']);
     $h = $s['hero'];
     $first = trim($h['first_name']);
     $last = trim($h['last_name']);
@@ -194,8 +210,8 @@ function sh_view_data() {
             'show_cards' => !empty($s['receipts']['show_cards']),
             'labels' => (array) $s['receipts']['filter_labels'],
             'stats_all' => array_values((array) ($s['receipts']['stats']['all'] ?? [])),
-            'left' => array_map('sh_resolve_card', (array) $s['receipts']['testimonials_left']),
-            'right' => array_map('sh_resolve_card', (array) $s['receipts']['testimonials_right']),
+            'left' => $wom_cols['left'],
+            'right' => $wom_cols['right'],
         ],
         'contact' => [
             'eyebrow' => $s['contact']['eyebrow'], 'heading' => $s['contact']['heading'], 'accent' => $s['contact']['heading_accent'],

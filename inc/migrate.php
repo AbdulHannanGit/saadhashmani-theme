@@ -140,6 +140,18 @@ function sh_migrate_to_8(array $s) {
     return $s;
 }
 
+function sh_migrate_to_9(array $s) {
+    // The placeholder testimonials that shipped with the theme are removed; real cards and anything the owner wrote stay.
+    $demo = ['Bilal Ahmed', 'Usman Tariq', 'Daniyal Sheikh', 'Hamza Ali', 'Omar Raza', 'Faizan Yusuf', 'Sara Khan', 'Ayesha Malik', 'Zara Iqbal', 'Mariam Farooq', 'Nida Aslam', 'Hina Shah'];
+    foreach (['testimonials_left', 'testimonials_right'] as $key) {
+        if (!isset($s['receipts'][$key]) || !is_array($s['receipts'][$key])) continue;
+        $s['receipts'][$key] = array_values(array_filter($s['receipts'][$key], function ($c) use ($demo) {
+            return !in_array((string) ($c['name'] ?? ''), $demo, true);
+        }));
+    }
+    return $s;
+}
+
 function sh_maybe_migrate() {
     $version = (int) get_option('sh_schema_version', 0);
     if ($version >= SH_SCHEMA) return;
@@ -183,6 +195,14 @@ function sh_maybe_migrate() {
         if (is_array($cur) && $cur) {
             update_option('sh_settings_backup_v7', $cur, false);
             update_option('sh_settings', sh_migrate_to_8($cur));
+            sh_settings(true);
+        }
+    }
+    if ($version < 9) {
+        $cur = get_option('sh_settings', null);
+        if (is_array($cur) && $cur) {
+            update_option('sh_settings_backup_v8', $cur, false);
+            update_option('sh_settings', sh_migrate_to_9($cur));
             sh_settings(true);
         }
     }
