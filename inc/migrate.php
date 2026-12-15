@@ -66,6 +66,32 @@ function sh_migrate_to_3(array $s) {
     return $s;
 }
 
+/**
+ * 4: content refresh (audience figures from the TradingPapa ecosystem kit). A saved value is replaced
+ * only while it still equals the previous default, so anything the owner edited is kept.
+ */
+function sh_migrate_to_4(array $s) {
+    $set = function ($path, $old, $new) use (&$s) {
+        $ref = &$s;
+        foreach ($path as $k) {
+            if (!is_array($ref) || !array_key_exists($k, $ref)) return;
+            $ref = &$ref[$k];
+        }
+        if ($ref == $old) $ref = $new;
+    };
+    $set(['record', 'timeline', 6, 'd'], 'Launched Trading Papa, a crypto and forex education platform built on a $300,000 investment, extending the mission from business skills to financial markets with free signals and live coaching.', 'Launched Trading Papa, a crypto and forex education platform built on a $300,000 investment, extending the mission from business skills to financial markets with free signals and live coaching. Its community now spans 220,000+ members across WhatsApp, Telegram and Facebook.');
+    $set(['record', 'timeline', 7, 'd'], 'The H University surpassed 400,000 students. Now putting his own capital, banking relationships, and audience behind an SME investment collaboration to help fund and build the next wave of entrepreneurs.', 'The H University surpassed 500,000 students. Now putting his own capital, banking relationships, and audience behind an SME investment collaboration to help fund and build the next wave of entrepreneurs.');
+    $set(['ventures', 0, 'description'], 'A financial education platform focused on helping people understand trading concepts, market psychology, and disciplined decision-making.', 'A trader education and signal ecosystem: free forex, gold, silver and crypto signals, live coaching and disciplined, risk-first education, delivered daily to 220,000+ community members.');
+    $set(['ventures', 0, 'stats'], [['value' => '400k', 'label' => 'Students community'], ['value' => '50k+', 'label' => 'Monthly traffic'], ['value' => '24/7', 'label' => 'AI desk'], ['value' => 'Daily', 'label' => 'Live calls']], [['value' => '500K+', 'label' => 'Students community'], ['value' => '220K+', 'label' => 'Group members'], ['value' => '24/7', 'label' => 'AI desk'], ['value' => 'Daily', 'label' => 'Live signals']]);
+    $set(['ventures', 1, 'stats'], [['value' => 'Global', 'label' => 'Learning community'], ['value' => 'Multiple', 'label' => 'Skill categories'], ['value' => 'Founder-led', 'label' => 'Practical education'], ['value' => '1:1', 'label' => 'Founder-led']], [['value' => '500K+', 'label' => 'Verified students'], ['value' => 'Free', 'label' => 'Courses'], ['value' => 'Daily', 'label' => 'Engaged reach'], ['value' => 'Founder-led', 'label' => 'Practical education']]);
+    $set(['receipts', 'stats', 'all', 2], ['176K+', 'Facebook community'], ['540K+', 'Facebook community']);
+    $set(['receipts', 'stats', 'instagram'], [['Active', 'Community'], ['High', 'Engagement'], ['Daily', 'Stories']], [['892K+', 'Followers'], ['69.8K+', 'Second account'], ['Daily', 'Stories']]);
+    $set(['receipts', 'stats', 'facebook', 0], ['176K', 'Followers'], ['540K', 'Followers']);
+    $set(['receipts', 'stats', 'tiktok', 1], ['40.4M', 'Likes'], ['40.2M', 'Likes']);
+    $set(['seo', 'description'], 'Saad Hashmani: trader, entrepreneur and financial educator. From Karachi to Houston, built through execution, not theory.', 'Saad Hashmani: founder of TradingPapa.com and The H University, trader and financial educator with a 5M+ audience. From Karachi to Houston, built through execution, not theory.');
+    return $s;
+}
+
 function sh_maybe_migrate() {
     $version = (int) get_option('sh_schema_version', 0);
     if ($version >= SH_SCHEMA) return;
@@ -73,6 +99,11 @@ function sh_maybe_migrate() {
     if (is_array($saved) && $saved && $version < 3) {
         update_option('sh_settings_backup_v2', $saved, false);
         update_option('sh_settings', sh_migrate_to_3($saved));
+        sh_settings(true);
+    }
+    if (is_array($saved) && $saved && $version >= 3 && $version < 4) {
+        update_option('sh_settings_backup_v3', $saved, false);
+        update_option('sh_settings', sh_migrate_to_4($saved));
         sh_settings(true);
     }
     if (function_exists('sh_install_submissions_table')) sh_install_submissions_table();
