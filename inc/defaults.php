@@ -494,8 +494,8 @@ function sh_defaults() {
                 ['kind' => 'Press', 'outlet' => 'Khaleej Times, Gulf Times, Dawn News', 'title' => 'Regional press coverage', 'note' => 'Across the Gulf and Pakistan', 'url' => ''],
             ],
             'channels' => [
-                ['name' => 'WhatsApp, Crypto', 'count' => '85K+', 'note' => 'Crypto signals', 'url' => ''],
-                ['name' => 'WhatsApp, Forex', 'count' => '50K+', 'note' => 'Gold and silver signals', 'url' => ''],
+                ['name' => 'WhatsApp, Crypto', 'count' => '85K+', 'note' => 'Crypto signals', 'url' => 'https://whatsapp.com/channel/0029VbBrOMJEgGfV2HYGpf0s'],
+                ['name' => 'WhatsApp, Forex', 'count' => '50K+', 'note' => 'Gold and silver signals', 'url' => 'https://whatsapp.com/channel/0029Vb7SJb72P59fq8vAhu12'],
                 ['name' => 'WhatsApp, TradingPapa', 'count' => '9.6K+', 'note' => 'Main TradingPapa channel', 'url' => ''],
                 ['name' => 'Facebook Group', 'count' => '68.9K+', 'note' => 'Tradingpapa.com group', 'url' => ''],
                 ['name' => 'Telegram, Crypto', 'count' => '7.6K+', 'note' => 'Crypto channel', 'url' => ''],
