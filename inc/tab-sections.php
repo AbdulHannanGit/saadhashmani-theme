@@ -11,7 +11,7 @@ $subs = [
 ];
 $sub = sanitize_key($_GET['section'] ?? 'hero');
 if (!isset($subs[$sub])) $sub = 'hero';
-$platforms = ['google' => 'Google', 'instagram' => 'Instagram', 'facebook' => 'Facebook', 'tiktok' => 'TikTok', 'twitter' => 'X'];
+$platforms = ['instagram' => 'Instagram', 'facebook' => 'Facebook', 'tiktok' => 'TikTok', 'whatsapp' => 'WhatsApp'];
 ?>
 <input type="hidden" name="sh_current_section" value="<?php echo esc_attr($sub); ?>">
 <h2><?php esc_html_e('Sections', 'saadhashmani'); ?></h2>
@@ -146,7 +146,8 @@ case 'receipts':
     sh_field_text('receipts.eyebrow', __('Eyebrow', 'saadhashmani'), $rc['eyebrow']);
     sh_field_text('receipts.heading', __('Heading', 'saadhashmani'), $rc['heading']);
     echo '<h4>' . esc_html__('Stats per filter', 'saadhashmani') . '</h4>';
-    foreach (array_merge(['all' => __('All (default view)', 'saadhashmani')], $platforms) as $key => $name) {
+    $tab_platforms = array_diff_key($platforms, ['google' => 1]);
+    foreach (array_merge(['all' => __('All (default view)', 'saadhashmani')], $tab_platforms) as $key => $name) {
         echo '<fieldset class="sh-fieldset"><legend>' . esc_html($name) . '</legend><div class="sh-grid">';
         for ($k = 0; $k < 3; $k++) {
             $st = $rc['stats'][$key][$k] ?? ['', ''];
@@ -156,14 +157,15 @@ case 'receipts':
         echo '</div></fieldset>';
     }
     echo '<h4>' . esc_html__('Filter button labels', 'saadhashmani') . '</h4><div class="sh-grid">';
-    foreach ($platforms as $key => $name) sh_field_text("receipts.filter_labels.$key", $name, $rc['filter_labels'][$key] ?? '');
+    foreach ($tab_platforms as $key => $name) sh_field_text("receipts.filter_labels.$key", $name, $rc['filter_labels'][$key] ?? '');
     echo '</div>';
+    $card_platforms = $platforms + ['telegram' => 'Telegram', 'podcast' => 'Podcast', 'press' => 'Press', 'twitter' => 'X', 'google' => 'Google'];
     foreach (['left' => __('Left column', 'saadhashmani'), 'right' => __('Right column', 'saadhashmani')] as $side => $title) {
         echo '<h4>' . esc_html($title) . '</h4>';
-        sh_repeater("receipts.testimonials_$side", $rc["testimonials_$side"], function ($i, $c, $p) use ($platforms) {
+        sh_repeater("receipts.testimonials_$side", $rc["testimonials_$side"], function ($i, $c, $p) use ($card_platforms) {
             echo '<div class="sh-grid">';
-            sh_field_select("$p.platform", __('Platform', 'saadhashmani'), $c['platform'] ?? 'google', $platforms);
-            sh_field_select("$p.stars", __('Stars', 'saadhashmani'), $c['stars'] ?? 5, [5 => '5', 4 => '4', 3 => '3', 2 => '2', 1 => '1']);
+            sh_field_select("$p.platform", __('Platform', 'saadhashmani'), $c['platform'] ?? 'google', $card_platforms);
+            sh_field_select("$p.stars", __('Stars', 'saadhashmani'), $c['stars'] ?? 5, [5 => '5', 4 => '4', 3 => '3', 2 => '2', 1 => '1', 0 => __('None (hide stars)', 'saadhashmani')]);
             sh_field_text("$p.name", __('Name', 'saadhashmani'), $c['name'] ?? '');
             sh_field_text("$p.role", __('Role', 'saadhashmani'), $c['role'] ?? '');
             echo '</div>';
@@ -171,6 +173,7 @@ case 'receipts':
             echo '<div class="sh-grid">';
             sh_field_media("$p.avatar", __('Avatar', 'saadhashmani'), $c['avatar'] ?? 0);
             sh_field_media("$p.media", __('Photo / video cover (optional)', 'saadhashmani'), $c['media'] ?? 0, __('16:9 image shown on top of the card.', 'saadhashmani'));
+            sh_field_text("$p.url", __('Link on the name (optional)', 'saadhashmani'), $c['url'] ?? '', __('Makes the name a link, for example a channel invite.', 'saadhashmani'), 'url');
             sh_field_text("$p.yt", __('YouTube ID (optional)', 'saadhashmani'), $c['yt'] ?? '', __('Adds a play button that opens the video review.', 'saadhashmani'));
             echo '</div>';
         }, __('Add testimonial', 'saadhashmani'), __('Card', 'saadhashmani'));

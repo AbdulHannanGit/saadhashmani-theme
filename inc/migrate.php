@@ -92,6 +92,90 @@ function sh_migrate_to_4(array $s) {
     return $s;
 }
 
+function sh_migrate_to_5(array $s) {
+    $set = function ($path, $old, $new) use (&$s) {
+        $ref = &$s;
+        foreach ($path as $k) {
+            if (!is_array($ref) || !array_key_exists($k, $ref)) return;
+            $ref = &$ref[$k];
+        }
+        if ($ref == $old) $ref = $new;
+    };
+    $set(['receipts', 'stats', 'facebook', 1], ['4.8', 'Page rating'], ['422K', 'Page likes']);
+    $set(['receipts', 'stats', 'facebook', 2], ['2.1K', 'Shares'], ['68.9K', 'Group members']);
+    return $s;
+}
+
+function sh_migrate_to_6(array $s) {
+    if (isset($s['receipts']['stats']['google'])) unset($s['receipts']['stats']['google']);
+    if (isset($s['receipts']['filter_labels']['google'])) unset($s['receipts']['filter_labels']['google']);
+    return $s;
+}
+
+function sh_migrate_to_7(array $s) {
+    $set = function ($path, $old, $new) use (&$s) {
+        $ref = &$s;
+        foreach ($path as $k) {
+            if (!is_array($ref) || !array_key_exists($k, $ref)) return;
+            $ref = &$ref[$k];
+        }
+        if ($ref == $old) $ref = $new;
+    };
+    $set(['receipts', 'stats', 'instagram', 2], ['Daily', 'Stories'], ['2', 'Broadcast channels']);
+    $set(['receipts', 'stats', 'tiktok', 2], ['Daily', 'Posts'], ['8', 'Network accounts']);
+    return $s;
+}
+
+function sh_migrate_to_8(array $s) {
+    // The separate press/community feature is gone: drop its settings and add its content as testimonial cards.
+    unset($s['receipts']['show_proof'], $s['receipts']['press'], $s['receipts']['channels']);
+    $extra = sh_wom_extra_cards();
+    foreach (['left' => 'testimonials_left', 'right' => 'testimonials_right'] as $side => $key) {
+        $have = [];
+        foreach ((array) ($s['receipts'][$key] ?? []) as $c) $have[] = (string) ($c['name'] ?? '');
+        foreach ($extra[$side] as $c) {
+            if (!in_array($c['name'], $have, true)) $s['receipts'][$key][] = $c;
+        }
+    }
+    return $s;
+}
+
+function sh_migrate_to_9(array $s) {
+    // The placeholder testimonials that shipped with the theme are removed; real cards and anything the owner wrote stay.
+    $demo = ['Bilal Ahmed', 'Usman Tariq', 'Daniyal Sheikh', 'Hamza Ali', 'Omar Raza', 'Faizan Yusuf', 'Sara Khan', 'Ayesha Malik', 'Zara Iqbal', 'Mariam Farooq', 'Nida Aslam', 'Hina Shah'];
+    foreach (['testimonials_left', 'testimonials_right'] as $key) {
+        if (!isset($s['receipts'][$key]) || !is_array($s['receipts'][$key])) continue;
+        $s['receipts'][$key] = array_values(array_filter($s['receipts'][$key], function ($c) use ($demo) {
+            return !in_array((string) ($c['name'] ?? ''), $demo, true);
+        }));
+    }
+    return $s;
+}
+
+function sh_migrate_to_10(array $s) {
+    // The X tab becomes a WhatsApp tab.
+    unset($s['receipts']['stats']['twitter'], $s['receipts']['filter_labels']['twitter']);
+    if (!isset($s['receipts']['stats']['whatsapp'])) $s['receipts']['stats']['whatsapp'] = [['144K+', 'Channel followers'], ['85K+', 'Crypto channel'], ['50K+', 'Forex channel']];
+    if (!isset($s['receipts']['filter_labels']['whatsapp'])) $s['receipts']['filter_labels']['whatsapp'] = 'WA';
+    return $s;
+}
+
+function sh_migrate_to_11(array $s) {
+    // Default view: combined headline figures instead of the TikTok / Facebook trio (only if still unchanged).
+    if (isset($s['receipts']['stats']['all']) && $s['receipts']['stats']['all'] == [['1.1M+', 'TikTok followers'], ['40M+', 'TikTok likes'], ['540K+', 'Facebook community']]) {
+        $s['receipts']['stats']['all'] = [['5M+', 'Combined reach'], ['400M+', 'Monthly impressions'], ['500K+', 'Student database']];
+    }
+    return $s;
+}
+
+function sh_migrate_to_12(array $s) {
+    // Default view: avoid repeating the reach and impressions already shown in the Record section (only if unchanged).
+    if (isset($s['receipts']['stats']['all']) && $s['receipts']['stats']['all'] == [['5M+', 'Combined reach'], ['400M+', 'Monthly impressions'], ['500K+', 'Student database']]) {
+        $s['receipts']['stats']['all'] = [['2.5M+', 'Social followers'], ['40M+', 'TikTok likes'], ['144K+', 'WhatsApp followers']];
+    }
+    return $s;
+}
+
 function sh_maybe_migrate() {
     $version = (int) get_option('sh_schema_version', 0);
     if ($version >= SH_SCHEMA) return;
@@ -105,6 +189,70 @@ function sh_maybe_migrate() {
         update_option('sh_settings_backup_v3', $saved, false);
         update_option('sh_settings', sh_migrate_to_4($saved));
         sh_settings(true);
+    }
+    if ($version < 5) {
+        $cur = get_option('sh_settings', null);
+        if (is_array($cur) && $cur) {
+            update_option('sh_settings_backup_v4', $cur, false);
+            update_option('sh_settings', sh_migrate_to_5($cur));
+            sh_settings(true);
+        }
+    }
+    if ($version < 6) {
+        $cur = get_option('sh_settings', null);
+        if (is_array($cur) && $cur) {
+            update_option('sh_settings_backup_v5', $cur, false);
+            update_option('sh_settings', sh_migrate_to_6($cur));
+            sh_settings(true);
+        }
+    }
+    if ($version < 7) {
+        $cur = get_option('sh_settings', null);
+        if (is_array($cur) && $cur) {
+            update_option('sh_settings_backup_v6', $cur, false);
+            update_option('sh_settings', sh_migrate_to_7($cur));
+            sh_settings(true);
+        }
+    }
+    if ($version < 8) {
+        $cur = get_option('sh_settings', null);
+        if (is_array($cur) && $cur) {
+            update_option('sh_settings_backup_v7', $cur, false);
+            update_option('sh_settings', sh_migrate_to_8($cur));
+            sh_settings(true);
+        }
+    }
+    if ($version < 9) {
+        $cur = get_option('sh_settings', null);
+        if (is_array($cur) && $cur) {
+            update_option('sh_settings_backup_v8', $cur, false);
+            update_option('sh_settings', sh_migrate_to_9($cur));
+            sh_settings(true);
+        }
+    }
+    if ($version < 10) {
+        $cur = get_option('sh_settings', null);
+        if (is_array($cur) && $cur) {
+            update_option('sh_settings_backup_v9', $cur, false);
+            update_option('sh_settings', sh_migrate_to_10($cur));
+            sh_settings(true);
+        }
+    }
+    if ($version < 11) {
+        $cur = get_option('sh_settings', null);
+        if (is_array($cur) && $cur) {
+            update_option('sh_settings_backup_v10', $cur, false);
+            update_option('sh_settings', sh_migrate_to_11($cur));
+            sh_settings(true);
+        }
+    }
+    if ($version < 12) {
+        $cur = get_option('sh_settings', null);
+        if (is_array($cur) && $cur) {
+            update_option('sh_settings_backup_v11', $cur, false);
+            update_option('sh_settings', sh_migrate_to_12($cur));
+            sh_settings(true);
+        }
     }
     if (function_exists('sh_install_submissions_table')) sh_install_submissions_table();
     update_option('sh_schema_version', SH_SCHEMA);

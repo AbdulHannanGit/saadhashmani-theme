@@ -6,6 +6,28 @@
  */
 defined('ABSPATH') || exit;
 
+/** Press, podcast and community cards for Word of Mouth. Shown in the same scrolling testimonial columns. */
+function sh_wom_extra_cards() {
+    $c = function ($platform, $text, $name, $role, $url = '') {
+        return ['platform' => $platform, 'stars' => 0, 'text' => $text, 'name' => $name, 'role' => $role, 'avatar' => 0, 'media' => 0, 'yt' => '', 'url' => $url];
+    };
+    return [
+        'left' => [
+            $c('podcast', 'Making It Big In The US', "Junaid Akram's Podcast", 'Full episode feature on YouTube'),
+            $c('press', 'Mindset to Become a Millionaire', 'Startup Pakistan', 'Feature interview'),
+            $c('press', 'Regional press coverage across the Gulf and Pakistan', 'Khaleej Times, Gulf Times, Dawn News', 'Press coverage'),
+            $c('whatsapp', 'Daily crypto signals, straight to your phone.', 'WhatsApp, Crypto', '85K+ followers', 'https://whatsapp.com/channel/0029VbBrOMJEgGfV2HYGpf0s'),
+        ],
+        'right' => [
+            $c('whatsapp', 'Gold and silver signals, every day.', 'WhatsApp, Forex', '50K+ followers', 'https://whatsapp.com/channel/0029Vb7SJb72P59fq8vAhu12'),
+            $c('whatsapp', 'The main TradingPapa channel.', 'WhatsApp, TradingPapa', '9.6K+ members'),
+            $c('facebook', 'The TradingPapa.com community group.', 'Facebook Group', '68.9K+ members'),
+            $c('telegram', 'Crypto signals and updates.', 'Telegram, Crypto', '7.6K+ subscribers'),
+            $c('telegram', 'Forex signals and updates.', 'Telegram, Forex', '4.5K+ subscribers'),
+        ],
+    ];
+}
+
 function sh_defaults() {
     static $d = null;
     if ($d !== null) return $d;
@@ -491,161 +513,34 @@ function sh_defaults() {
             'heading' => 'Word of Mouth',
             'stats' => [
                 'all' => [
-                    ['1.1M+', 'TikTok followers'],
+                    ['2.5M+', 'Social followers'],
                     ['40M+', 'TikTok likes'],
-                    ['540K+', 'Facebook community'],
-                ],
-                'google' => [
-                    ['4.9', 'Avg rating'],
-                    ['320+', 'Reviews'],
-                    ['98%', 'Positive'],
+                    ['144K+', 'WhatsApp followers'],
                 ],
                 'instagram' => [
                     ['892K+', 'Followers'],
                     ['69.8K+', 'Second account'],
-                    ['Daily', 'Stories'],
+                    ['2', 'Broadcast channels'],
                 ],
                 'facebook' => [
                     ['540K', 'Followers'],
-                    ['4.8', 'Page rating'],
-                    ['2.1K', 'Shares'],
+                    ['422K', 'Page likes'],
+                    ['68.9K', 'Group members'],
                 ],
                 'tiktok' => [
                     ['1.1M', 'Followers'],
                     ['40.2M', 'Likes'],
-                    ['Daily', 'Posts'],
+                    ['8', 'Network accounts'],
                 ],
-                'twitter' => [
-                    ['1.9K', 'Followers'],
-                    ['2012', 'On X since'],
-                    ['Active', 'Threads'],
-                ],
-            ],
-            'filter_labels' => ['google' => 'G', 'instagram' => 'IG', 'facebook' => 'f', 'tiktok' => 'TT', 'twitter' => 'X'],
-            'testimonials_left' => [
-                [
-                    'platform' => 'tiktok',
-                    'stars' => 5,
-                    'text' => 'The playbook changed how I read my own numbers. First profitable quarter came right after.',
-                    'name' => 'Bilal Ahmed',
-                    'role' => 'Founder, Nexcart',
-                    'avatar' => 0,
-                    'media' => 0,
-                    'yt' => '',
-                ],
-                [
-                    'platform' => 'google',
-                    'stars' => 5,
-                    'text' => 'Education first, hype never. The discipline is the whole edge.',
-                    'name' => 'Usman Tariq',
-                    'role' => 'Independent Trader',
-                    'avatar' => 0,
-                    'media' => 0,
-                    'yt' => 'ScMzIvxBSi4',
-                ],
-                [
-                    'platform' => 'tiktok',
-                    'stars' => 5,
-                    'text' => 'He showed up in the dip, not just the win. Founders remember that.',
-                    'name' => 'Daniyal Sheikh',
-                    'role' => 'Founder, Cartly',
-                    'avatar' => 0,
-                    'media' => 0,
-                    'yt' => 'ScMzIvxBSi4',
-                ],
-                [
-                    'platform' => 'google',
-                    'stars' => 5,
-                    'text' => 'Underwrote the downside with us before we ever talked returns. Real operator.',
-                    'name' => 'Hamza Ali',
-                    'role' => 'Ops Lead, Skyline',
-                    'avatar' => 0,
-                    'media' => 0,
-                    'yt' => '',
-                ],
-                [
-                    'platform' => 'facebook',
-                    'stars' => 5,
-                    'text' => 'Clean cap table advice early saved every round that came after.',
-                    'name' => 'Omar Raza',
-                    'role' => 'Founder, Stackly',
-                    'avatar' => 0,
-                    'media' => 0,
-                    'yt' => 'ScMzIvxBSi4',
-                ],
-                [
-                    'platform' => 'twitter',
-                    'stars' => 5,
-                    'text' => 'Conviction before consensus. I have watched him be early and right, repeatedly.',
-                    'name' => 'Faizan Yusuf',
-                    'role' => 'Angel Investor',
-                    'avatar' => 0,
-                    'media' => 0,
-                    'yt' => '',
+                'whatsapp' => [
+                    ['144K+', 'Channel followers'],
+                    ['85K+', 'Crypto channel'],
+                    ['50K+', 'Forex channel'],
                 ],
             ],
-            'testimonials_right' => [
-                [
-                    'platform' => 'instagram',
-                    'stars' => 5,
-                    'text' => 'Saad backed us before the thesis had a name. That conviction is rare.',
-                    'name' => 'Sara Khan',
-                    'role' => 'CEO, Bloom Labs',
-                    'avatar' => 0,
-                    'media' => 0,
-                    'yt' => '',
-                ],
-                [
-                    'platform' => 'facebook',
-                    'stars' => 4,
-                    'text' => 'Straight answers in one meeting. A fast no that saved us months.',
-                    'name' => 'Ayesha Malik',
-                    'role' => 'COO, Finovate',
-                    'avatar' => 0,
-                    'media' => 0,
-                    'yt' => '',
-                ],
-                [
-                    'platform' => 'instagram',
-                    'stars' => 5,
-                    'text' => 'The H University gave my team skills we could not afford anywhere else.',
-                    'name' => 'Zara Iqbal',
-                    'role' => 'Growth Marketer',
-                    'avatar' => 0,
-                    'media' => 0,
-                    'yt' => '',
-                ],
-                [
-                    'platform' => 'twitter',
-                    'stars' => 4,
-                    'text' => 'Local knowledge is his alpha. He sees Pakistan the way founders live it.',
-                    'name' => 'Mariam Farooq',
-                    'role' => 'Product Analyst',
-                    'avatar' => 0,
-                    'media' => 0,
-                    'yt' => '',
-                ],
-                [
-                    'platform' => 'tiktok',
-                    'stars' => 5,
-                    'text' => 'Learned more from one thread than a year of courses. Then he replied.',
-                    'name' => 'Nida Aslam',
-                    'role' => 'Creator',
-                    'avatar' => 0,
-                    'media' => 0,
-                    'yt' => '',
-                ],
-                [
-                    'platform' => 'google',
-                    'stars' => 5,
-                    'text' => 'He protects the founder, not the optics. That trust compounds.',
-                    'name' => 'Hina Shah',
-                    'role' => 'Founder, Petal',
-                    'avatar' => 0,
-                    'media' => 0,
-                    'yt' => '',
-                ],
-            ],
+            'filter_labels' => ['instagram' => 'IG', 'facebook' => 'f', 'tiktok' => 'TT', 'whatsapp' => 'WA'],
+            'testimonials_left' => [],
+            'testimonials_right' => [],
         ],
         'contact' => [
             'eyebrow' => 'Partner With Saad',
@@ -672,5 +567,8 @@ function sh_defaults() {
             ],
         ],
     ];
+    $extra = sh_wom_extra_cards();
+    $d['receipts']['testimonials_left'] = array_merge($d['receipts']['testimonials_left'], $extra['left']);
+    $d['receipts']['testimonials_right'] = array_merge($d['receipts']['testimonials_right'], $extra['right']);
     return $d;
 }
