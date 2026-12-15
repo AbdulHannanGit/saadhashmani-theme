@@ -191,6 +191,11 @@ function sh_view_data() {
         'receipts' => [
             'eyebrow' => $s['receipts']['eyebrow'], 'heading' => $s['receipts']['heading'],
             'show_cards' => !empty($s['receipts']['show_cards']),
+            'show_proof' => !empty($s['receipts']['show_proof']),
+            'press_title' => $s['receipts']['press_title'],
+            'press' => array_values(array_filter((array) $s['receipts']['press'], function ($x) { return !empty($x['outlet']) || !empty($x['title']); })),
+            'channels_title' => $s['receipts']['channels_title'],
+            'channels' => array_values(array_filter((array) $s['receipts']['channels'], function ($x) { return !empty($x['name']); })),
             'labels' => (array) $s['receipts']['filter_labels'],
             'stats_all' => array_values((array) ($s['receipts']['stats']['all'] ?? [])),
             'left' => array_map('sh_resolve_card', (array) $s['receipts']['testimonials_left']),
