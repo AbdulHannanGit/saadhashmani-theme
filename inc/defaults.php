@@ -507,8 +507,8 @@ function sh_defaults() {
                 ],
                 'facebook' => [
                     ['540K', 'Followers'],
-                    ['4.8', 'Page rating'],
-                    ['2.1K', 'Shares'],
+                    ['422K', 'Page likes'],
+                    ['68.9K', 'Group members'],
                 ],
                 'tiktok' => [
                     ['1.1M', 'Followers'],

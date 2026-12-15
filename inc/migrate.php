@@ -92,6 +92,20 @@ function sh_migrate_to_4(array $s) {
     return $s;
 }
 
+function sh_migrate_to_5(array $s) {
+    $set = function ($path, $old, $new) use (&$s) {
+        $ref = &$s;
+        foreach ($path as $k) {
+            if (!is_array($ref) || !array_key_exists($k, $ref)) return;
+            $ref = &$ref[$k];
+        }
+        if ($ref == $old) $ref = $new;
+    };
+    $set(['receipts', 'stats', 'facebook', 1], ['4.8', 'Page rating'], ['422K', 'Page likes']);
+    $set(['receipts', 'stats', 'facebook', 2], ['2.1K', 'Shares'], ['68.9K', 'Group members']);
+    return $s;
+}
+
 function sh_maybe_migrate() {
     $version = (int) get_option('sh_schema_version', 0);
     if ($version >= SH_SCHEMA) return;
@@ -105,6 +119,14 @@ function sh_maybe_migrate() {
         update_option('sh_settings_backup_v3', $saved, false);
         update_option('sh_settings', sh_migrate_to_4($saved));
         sh_settings(true);
+    }
+    if ($version >= 3 && $version < 5) {
+        $cur = get_option('sh_settings', null);
+        if (is_array($cur) && $cur) {
+            update_option('sh_settings_backup_v4', $cur, false);
+            update_option('sh_settings', sh_migrate_to_5($cur));
+            sh_settings(true);
+        }
     }
     if (function_exists('sh_install_submissions_table')) sh_install_submissions_table();
     update_option('sh_schema_version', SH_SCHEMA);
