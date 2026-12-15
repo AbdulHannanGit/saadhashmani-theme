@@ -145,25 +145,6 @@ case 'receipts':
     sh_field_check('receipts.show_cards', __('Show testimonial cards', 'saadhashmani'), !empty($rc['show_cards']), __('Untick to hide the moving card strip; the heading, platform buttons and stats stay. Your cards are kept.', 'saadhashmani'));
     sh_field_text('receipts.eyebrow', __('Eyebrow', 'saadhashmani'), $rc['eyebrow']);
     sh_field_text('receipts.heading', __('Heading', 'saadhashmani'), $rc['heading']);
-    echo '<h4>' . esc_html__('Press and community cards', 'saadhashmani') . '</h4>';
-    sh_field_check('receipts.show_proof', __('Show press and community cards', 'saadhashmani'), !empty($rc['show_proof']), __('Shown in the same scrolling card columns when the testimonial cards are hidden. The platform buttons dim cards that do not match.', 'saadhashmani'));
-    sh_repeater('receipts.press', $rc['press'] ?? [], function ($i, $c, $p) {
-        echo '<div class="sh-grid">';
-        sh_field_text("$p.kind", __('Type', 'saadhashmani'), $c['kind'] ?? '', __('For example Podcast, Interview or Press.', 'saadhashmani'));
-        sh_field_text("$p.outlet", __('Outlet', 'saadhashmani'), $c['outlet'] ?? '');
-        sh_field_text("$p.title", __('Title', 'saadhashmani'), $c['title'] ?? '');
-        sh_field_text("$p.note", __('Note', 'saadhashmani'), $c['note'] ?? '');
-        echo '</div>';
-        sh_field_text("$p.url", __('Link (optional)', 'saadhashmani'), $c['url'] ?? '', __('Makes the row clickable.', 'saadhashmani'), 'url');
-    }, __('Add press item', 'saadhashmani'), __('Item', 'saadhashmani'));
-    sh_repeater('receipts.channels', $rc['channels'] ?? [], function ($i, $c, $p) {
-        echo '<div class="sh-grid">';
-        sh_field_text("$p.name", __('Channel', 'saadhashmani'), $c['name'] ?? '');
-        sh_field_text("$p.count", __('Members', 'saadhashmani'), $c['count'] ?? '');
-        sh_field_text("$p.note", __('Note', 'saadhashmani'), $c['note'] ?? '');
-        echo '</div>';
-        sh_field_text("$p.url", __('Join link (optional)', 'saadhashmani'), $c['url'] ?? '', __('Makes the row clickable. Leave empty to show it as plain text.', 'saadhashmani'), 'url');
-    }, __('Add channel', 'saadhashmani'), __('Channel', 'saadhashmani'));
     echo '<h4>' . esc_html__('Stats per filter', 'saadhashmani') . '</h4>';
     $tab_platforms = array_diff_key($platforms, ['google' => 1]);
     foreach (array_merge(['all' => __('All (default view)', 'saadhashmani')], $tab_platforms) as $key => $name) {
@@ -178,12 +159,13 @@ case 'receipts':
     echo '<h4>' . esc_html__('Filter button labels', 'saadhashmani') . '</h4><div class="sh-grid">';
     foreach ($tab_platforms as $key => $name) sh_field_text("receipts.filter_labels.$key", $name, $rc['filter_labels'][$key] ?? '');
     echo '</div>';
+    $card_platforms = $platforms + ['whatsapp' => 'WhatsApp', 'telegram' => 'Telegram', 'podcast' => 'Podcast', 'press' => 'Press'];
     foreach (['left' => __('Left column', 'saadhashmani'), 'right' => __('Right column', 'saadhashmani')] as $side => $title) {
         echo '<h4>' . esc_html($title) . '</h4>';
-        sh_repeater("receipts.testimonials_$side", $rc["testimonials_$side"], function ($i, $c, $p) use ($platforms) {
+        sh_repeater("receipts.testimonials_$side", $rc["testimonials_$side"], function ($i, $c, $p) use ($card_platforms) {
             echo '<div class="sh-grid">';
-            sh_field_select("$p.platform", __('Platform', 'saadhashmani'), $c['platform'] ?? 'google', $platforms);
-            sh_field_select("$p.stars", __('Stars', 'saadhashmani'), $c['stars'] ?? 5, [5 => '5', 4 => '4', 3 => '3', 2 => '2', 1 => '1']);
+            sh_field_select("$p.platform", __('Platform', 'saadhashmani'), $c['platform'] ?? 'google', $card_platforms);
+            sh_field_select("$p.stars", __('Stars', 'saadhashmani'), $c['stars'] ?? 5, [5 => '5', 4 => '4', 3 => '3', 2 => '2', 1 => '1', 0 => __('None (hide stars)', 'saadhashmani')]);
             sh_field_text("$p.name", __('Name', 'saadhashmani'), $c['name'] ?? '');
             sh_field_text("$p.role", __('Role', 'saadhashmani'), $c['role'] ?? '');
             echo '</div>';
@@ -191,6 +173,7 @@ case 'receipts':
             echo '<div class="sh-grid">';
             sh_field_media("$p.avatar", __('Avatar', 'saadhashmani'), $c['avatar'] ?? 0);
             sh_field_media("$p.media", __('Photo / video cover (optional)', 'saadhashmani'), $c['media'] ?? 0, __('16:9 image shown on top of the card.', 'saadhashmani'));
+            sh_field_text("$p.url", __('Link on the name (optional)', 'saadhashmani'), $c['url'] ?? '', __('Makes the name a link, for example a channel invite.', 'saadhashmani'), 'url');
             sh_field_text("$p.yt", __('YouTube ID (optional)', 'saadhashmani'), $c['yt'] ?? '', __('Adds a play button that opens the video review.', 'saadhashmani'));
             echo '</div>';
         }, __('Add testimonial', 'saadhashmani'), __('Card', 'saadhashmani'));

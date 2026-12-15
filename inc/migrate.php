@@ -126,6 +126,20 @@ function sh_migrate_to_7(array $s) {
     return $s;
 }
 
+function sh_migrate_to_8(array $s) {
+    // The separate press/community feature is gone: drop its settings and add its content as testimonial cards.
+    unset($s['receipts']['show_proof'], $s['receipts']['press'], $s['receipts']['channels']);
+    $extra = sh_wom_extra_cards();
+    foreach (['left' => 'testimonials_left', 'right' => 'testimonials_right'] as $side => $key) {
+        $have = [];
+        foreach ((array) ($s['receipts'][$key] ?? []) as $c) $have[] = (string) ($c['name'] ?? '');
+        foreach ($extra[$side] as $c) {
+            if (!in_array($c['name'], $have, true)) $s['receipts'][$key][] = $c;
+        }
+    }
+    return $s;
+}
+
 function sh_maybe_migrate() {
     $version = (int) get_option('sh_schema_version', 0);
     if ($version >= SH_SCHEMA) return;
@@ -161,6 +175,14 @@ function sh_maybe_migrate() {
         if (is_array($cur) && $cur) {
             update_option('sh_settings_backup_v6', $cur, false);
             update_option('sh_settings', sh_migrate_to_7($cur));
+            sh_settings(true);
+        }
+    }
+    if ($version < 8) {
+        $cur = get_option('sh_settings', null);
+        if (is_array($cur) && $cur) {
+            update_option('sh_settings_backup_v7', $cur, false);
+            update_option('sh_settings', sh_migrate_to_8($cur));
             sh_settings(true);
         }
     }

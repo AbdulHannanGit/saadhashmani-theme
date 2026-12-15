@@ -1665,7 +1665,7 @@ class App {
         const leftCards = Array.from(left.track.querySelectorAll('[data-testi-card]'));
         const rightCards = Array.from(right.track.querySelectorAll('[data-testi-card]'));
         const leftUnique = leftCards.slice(0, Math.ceil(leftCards.length / 2));
-        const rightUnique = rightCards.slice(0, Math.ceil(rightCards.length / 2)).filter(c => !c.hasAttribute('data-dup'));
+        const rightUnique = rightCards.slice(0, Math.ceil(rightCards.length / 2));
         left.track.innerHTML = '';
         const allUnique = [...leftUnique, ...rightUnique];
         allUnique.forEach(c => left.track.appendChild(c));

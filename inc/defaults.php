@@ -6,6 +6,28 @@
  */
 defined('ABSPATH') || exit;
 
+/** Press, podcast and community cards for Word of Mouth. Shown in the same scrolling testimonial columns. */
+function sh_wom_extra_cards() {
+    $c = function ($platform, $text, $name, $role, $url = '') {
+        return ['platform' => $platform, 'stars' => 0, 'text' => $text, 'name' => $name, 'role' => $role, 'avatar' => 0, 'media' => 0, 'yt' => '', 'url' => $url];
+    };
+    return [
+        'left' => [
+            $c('podcast', 'Making It Big In The US', "Junaid Akram's Podcast", 'Full episode feature on YouTube'),
+            $c('press', 'Mindset to Become a Millionaire', 'Startup Pakistan', 'Feature interview'),
+            $c('press', 'Regional press coverage across the Gulf and Pakistan', 'Khaleej Times, Gulf Times, Dawn News', 'Press coverage'),
+            $c('whatsapp', 'Daily crypto signals, straight to your phone.', 'WhatsApp, Crypto', '85K+ followers', 'https://whatsapp.com/channel/0029VbBrOMJEgGfV2HYGpf0s'),
+        ],
+        'right' => [
+            $c('whatsapp', 'Gold and silver signals, every day.', 'WhatsApp, Forex', '50K+ followers', 'https://whatsapp.com/channel/0029Vb7SJb72P59fq8vAhu12'),
+            $c('whatsapp', 'The main TradingPapa channel.', 'WhatsApp, TradingPapa', '9.6K+ members'),
+            $c('facebook', 'The TradingPapa.com community group.', 'Facebook Group', '68.9K+ members'),
+            $c('telegram', 'Crypto signals and updates.', 'Telegram, Crypto', '7.6K+ subscribers'),
+            $c('telegram', 'Forex signals and updates.', 'Telegram, Forex', '4.5K+ subscribers'),
+        ],
+    ];
+}
+
 function sh_defaults() {
     static $d = null;
     if ($d !== null) return $d;
@@ -487,20 +509,6 @@ function sh_defaults() {
         ],
         'receipts' => [
             'show_cards' => true,
-            'show_proof' => true,
-            'press' => [
-                ['kind' => 'Podcast', 'outlet' => "Junaid Akram's Podcast", 'title' => 'Making It Big In The US', 'note' => 'Full episode feature on YouTube', 'url' => ''],
-                ['kind' => 'Interview', 'outlet' => 'Startup Pakistan', 'title' => 'Mindset to Become a Millionaire', 'note' => 'Feature interview', 'url' => ''],
-                ['kind' => 'Press', 'outlet' => 'Khaleej Times, Gulf Times, Dawn News', 'title' => 'Regional press coverage', 'note' => 'Across the Gulf and Pakistan', 'url' => ''],
-            ],
-            'channels' => [
-                ['name' => 'WhatsApp, Crypto', 'count' => '85K+', 'note' => 'Crypto signals', 'url' => 'https://whatsapp.com/channel/0029VbBrOMJEgGfV2HYGpf0s'],
-                ['name' => 'WhatsApp, Forex', 'count' => '50K+', 'note' => 'Gold and silver signals', 'url' => 'https://whatsapp.com/channel/0029Vb7SJb72P59fq8vAhu12'],
-                ['name' => 'WhatsApp, TradingPapa', 'count' => '9.6K+', 'note' => 'Main TradingPapa channel', 'url' => ''],
-                ['name' => 'Facebook Group', 'count' => '68.9K+', 'note' => 'Tradingpapa.com group', 'url' => ''],
-                ['name' => 'Telegram, Crypto', 'count' => '7.6K+', 'note' => 'Crypto channel', 'url' => ''],
-                ['name' => 'Telegram, Forex', 'count' => '4.5K+', 'note' => 'Forex channel', 'url' => ''],
-            ],
             'eyebrow' => 'Community Of Builders',
             'heading' => 'Word of Mouth',
             'stats' => [
@@ -681,5 +689,8 @@ function sh_defaults() {
             ],
         ],
     ];
+    $extra = sh_wom_extra_cards();
+    $d['receipts']['testimonials_left'] = array_merge($d['receipts']['testimonials_left'], $extra['left']);
+    $d['receipts']['testimonials_right'] = array_merge($d['receipts']['testimonials_right'], $extra['right']);
     return $d;
 }

@@ -84,7 +84,7 @@ function sh_alt($id, $fallback = '') {
 }
 
 function sh_platform_name($key) {
-    $names = ['google' => 'Google', 'instagram' => 'Instagram', 'facebook' => 'Facebook', 'tiktok' => 'TikTok', 'twitter' => 'X'];
+    $names = ['google' => 'Google', 'instagram' => 'Instagram', 'facebook' => 'Facebook', 'tiktok' => 'TikTok', 'twitter' => 'X', 'whatsapp' => 'WhatsApp', 'telegram' => 'Telegram', 'podcast' => 'Podcast', 'press' => 'Press'];
     return $names[$key] ?? ucfirst($key);
 }
 
@@ -111,7 +111,7 @@ function sh_social_links() {
 }
 
 function sh_resolve_card($c) {
-    $c = wp_parse_args((array) $c, ['platform' => 'google', 'stars' => 5, 'text' => '', 'name' => '', 'role' => '', 'avatar' => 0, 'media' => 0, 'yt' => '']);
+    $c = wp_parse_args((array) $c, ['platform' => 'google', 'stars' => 5, 'text' => '', 'name' => '', 'role' => '', 'avatar' => 0, 'media' => 0, 'yt' => '', 'url' => '']);
     $labels = (array) sh_get('receipts.filter_labels', []);
     return [
         'platform' => sanitize_key($c['platform']),
@@ -119,34 +119,12 @@ function sh_resolve_card($c) {
         'text'     => $c['text'],
         'name'     => $c['name'],
         'role'     => $c['role'],
-        'badge'    => $labels[$c['platform']] ?? strtoupper(substr($c['platform'], 0, 2)),
+        'badge'    => $labels[$c['platform']] ?? (['whatsapp' => 'WA', 'telegram' => 'TG', 'podcast' => 'PO', 'press' => 'PR'][$c['platform']] ?? strtoupper(substr($c['platform'], 0, 2))),
         'avatar'   => sh_img($c['avatar'], 'sh-card'),
         'media'    => sh_img($c['media'], 'medium_large'),
         'yt'       => $c['yt'],
+        'url'      => $c['url'],
     ];
-}
-
-/** Press and community rows as cards for the scrolling columns (shown when testimonial cards are hidden). */
-function sh_proof_cards($rc) {
-    $abbr = ['whatsapp' => 'WA', 'telegram' => 'TG', 'facebook' => 'f', 'instagram' => 'IG', 'tiktok' => 'TT', 'twitter' => 'X', 'podcast' => 'PO', 'interview' => 'IN', 'press' => 'PR'];
-    $cards = [];
-    foreach ((array) ($rc['press'] ?? []) as $x) {
-        if (empty($x['outlet']) && empty($x['title'])) continue;
-        $kind = trim((string) ($x['kind'] ?? ''));
-        $key = sanitize_key($kind);
-        $cards[] = ['plat' => 'press', 'kind' => $kind, 'big' => '', 'text' => (string) ($x['title'] ?? ''), 'name' => (string) ($x['outlet'] ?? ''), 'sub' => (string) ($x['note'] ?? ''), 'badge' => $abbr[$key] ?? strtoupper(substr($key !== '' ? $key : 'pr', 0, 2)), 'url' => (string) ($x['url'] ?? '')];
-    }
-    foreach ((array) ($rc['channels'] ?? []) as $x) {
-        if (empty($x['name'])) continue;
-        $key = sanitize_key(strtok(strtolower((string) $x['name']), ' ,'));
-        $cards[] = ['plat' => $key, 'kind' => __('Community', 'saadhashmani'), 'big' => (string) ($x['count'] ?? ''), 'text' => (string) ($x['note'] ?? ''), 'name' => (string) $x['name'], 'sub' => __('Join the channel', 'saadhashmani'), 'badge' => $abbr[$key] ?? strtoupper(substr($key !== '' ? $key : 'ch', 0, 2)), 'url' => (string) ($x['url'] ?? '')];
-    }
-    if (!$cards) return ['left' => [], 'right' => []];
-    // Both columns carry every card (the right one starts half way round) so no card repeats inside one column.
-    $half = (int) ceil(count($cards) / 2);
-    $right = array_merge(array_slice($cards, $half), array_slice($cards, 0, $half));
-    foreach ($right as $k => $c) $right[$k]['dup'] = true;
-    return ['left' => $cards, 'right' => $right];
 }
 
 /** Everything the front-page templates print. Built once per request. */
@@ -154,7 +132,6 @@ function sh_view_data() {
     static $v = null;
     if ($v !== null) return $v;
     $s = sh_settings();
-    $proof = sh_proof_cards($s['receipts']);
     $h = $s['hero'];
     $first = trim($h['first_name']);
     $last = trim($h['last_name']);
@@ -215,10 +192,8 @@ function sh_view_data() {
         'receipts' => [
             'eyebrow' => $s['receipts']['eyebrow'], 'heading' => $s['receipts']['heading'],
             'show_cards' => !empty($s['receipts']['show_cards']),
-            'show_proof' => !empty($s['receipts']['show_proof']),
             'labels' => (array) $s['receipts']['filter_labels'],
             'stats_all' => array_values((array) ($s['receipts']['stats']['all'] ?? [])),
-            'proof_left' => $proof['left'], 'proof_right' => $proof['right'],
             'left' => array_map('sh_resolve_card', (array) $s['receipts']['testimonials_left']),
             'right' => array_map('sh_resolve_card', (array) $s['receipts']['testimonials_right']),
         ],
