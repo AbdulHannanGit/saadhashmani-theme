@@ -488,13 +488,11 @@ function sh_defaults() {
         'receipts' => [
             'show_cards' => true,
             'show_proof' => true,
-            'press_title' => 'As seen in',
             'press' => [
                 ['kind' => 'Podcast', 'outlet' => "Junaid Akram's Podcast", 'title' => 'Making It Big In The US', 'note' => 'Full episode feature on YouTube', 'url' => ''],
                 ['kind' => 'Interview', 'outlet' => 'Startup Pakistan', 'title' => 'Mindset to Become a Millionaire', 'note' => 'Feature interview', 'url' => ''],
                 ['kind' => 'Press', 'outlet' => 'Khaleej Times, Gulf Times, Dawn News', 'title' => 'Regional press coverage', 'note' => 'Across the Gulf and Pakistan', 'url' => ''],
             ],
-            'channels_title' => 'Join the community',
             'channels' => [
                 ['name' => 'WhatsApp, Crypto', 'count' => '85K+', 'note' => 'Crypto signals', 'url' => ''],
                 ['name' => 'WhatsApp, Forex', 'count' => '50K+', 'note' => 'Gold and silver signals', 'url' => ''],

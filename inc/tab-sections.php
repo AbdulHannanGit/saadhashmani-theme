@@ -145,9 +145,8 @@ case 'receipts':
     sh_field_check('receipts.show_cards', __('Show testimonial cards', 'saadhashmani'), !empty($rc['show_cards']), __('Untick to hide the moving card strip; the heading, platform buttons and stats stay. Your cards are kept.', 'saadhashmani'));
     sh_field_text('receipts.eyebrow', __('Eyebrow', 'saadhashmani'), $rc['eyebrow']);
     sh_field_text('receipts.heading', __('Heading', 'saadhashmani'), $rc['heading']);
-    echo '<h4>' . esc_html__('Press and community columns', 'saadhashmani') . '</h4>';
-    sh_field_check('receipts.show_proof', __('Show press and community columns', 'saadhashmani'), !empty($rc['show_proof']), __('Appear beside the heading when the testimonial cards are hidden. On phones they stack under the platform buttons.', 'saadhashmani'));
-    sh_field_text('receipts.press_title', __('Press column title', 'saadhashmani'), $rc['press_title'] ?? '');
+    echo '<h4>' . esc_html__('Press and community cards', 'saadhashmani') . '</h4>';
+    sh_field_check('receipts.show_proof', __('Show press and community cards', 'saadhashmani'), !empty($rc['show_proof']), __('Shown in the same scrolling card columns when the testimonial cards are hidden. The platform buttons dim cards that do not match.', 'saadhashmani'));
     sh_repeater('receipts.press', $rc['press'] ?? [], function ($i, $c, $p) {
         echo '<div class="sh-grid">';
         sh_field_text("$p.kind", __('Type', 'saadhashmani'), $c['kind'] ?? '', __('For example Podcast, Interview or Press.', 'saadhashmani'));
@@ -157,7 +156,6 @@ case 'receipts':
         echo '</div>';
         sh_field_text("$p.url", __('Link (optional)', 'saadhashmani'), $c['url'] ?? '', __('Makes the row clickable.', 'saadhashmani'), 'url');
     }, __('Add press item', 'saadhashmani'), __('Item', 'saadhashmani'));
-    sh_field_text('receipts.channels_title', __('Community column title', 'saadhashmani'), $rc['channels_title'] ?? '');
     sh_repeater('receipts.channels', $rc['channels'] ?? [], function ($i, $c, $p) {
         echo '<div class="sh-grid">';
         sh_field_text("$p.name", __('Channel', 'saadhashmani'), $c['name'] ?? '');
