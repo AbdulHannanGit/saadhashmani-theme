@@ -168,6 +168,14 @@ function sh_migrate_to_11(array $s) {
     return $s;
 }
 
+function sh_migrate_to_12(array $s) {
+    // Default view: avoid repeating the reach and impressions already shown in the Record section (only if unchanged).
+    if (isset($s['receipts']['stats']['all']) && $s['receipts']['stats']['all'] == [['5M+', 'Combined reach'], ['400M+', 'Monthly impressions'], ['500K+', 'Student database']]) {
+        $s['receipts']['stats']['all'] = [['2.5M+', 'Social followers'], ['40M+', 'TikTok likes'], ['144K+', 'WhatsApp followers']];
+    }
+    return $s;
+}
+
 function sh_maybe_migrate() {
     $version = (int) get_option('sh_schema_version', 0);
     if ($version >= SH_SCHEMA) return;
@@ -235,6 +243,14 @@ function sh_maybe_migrate() {
         if (is_array($cur) && $cur) {
             update_option('sh_settings_backup_v10', $cur, false);
             update_option('sh_settings', sh_migrate_to_11($cur));
+            sh_settings(true);
+        }
+    }
+    if ($version < 12) {
+        $cur = get_option('sh_settings', null);
+        if (is_array($cur) && $cur) {
+            update_option('sh_settings_backup_v11', $cur, false);
+            update_option('sh_settings', sh_migrate_to_12($cur));
             sh_settings(true);
         }
     }
