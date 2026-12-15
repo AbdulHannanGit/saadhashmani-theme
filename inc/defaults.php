@@ -496,6 +496,7 @@ function sh_defaults() {
             'channels' => [
                 ['name' => 'WhatsApp, Crypto', 'count' => '85K+', 'note' => 'Crypto signals', 'url' => ''],
                 ['name' => 'WhatsApp, Forex', 'count' => '50K+', 'note' => 'Gold and silver signals', 'url' => ''],
+                ['name' => 'WhatsApp, TradingPapa', 'count' => '9.6K+', 'note' => 'Main TradingPapa channel', 'url' => ''],
                 ['name' => 'Facebook Group', 'count' => '68.9K+', 'note' => 'Tradingpapa.com group', 'url' => ''],
                 ['name' => 'Telegram, Crypto', 'count' => '7.6K+', 'note' => 'Crypto channel', 'url' => ''],
                 ['name' => 'Telegram, Forex', 'count' => '4.5K+', 'note' => 'Forex channel', 'url' => ''],
@@ -511,7 +512,7 @@ function sh_defaults() {
                 'instagram' => [
                     ['892K+', 'Followers'],
                     ['69.8K+', 'Second account'],
-                    ['Daily', 'Stories'],
+                    ['2', 'Broadcast channels'],
                 ],
                 'facebook' => [
                     ['540K', 'Followers'],
@@ -521,7 +522,7 @@ function sh_defaults() {
                 'tiktok' => [
                     ['1.1M', 'Followers'],
                     ['40.2M', 'Likes'],
-                    ['Daily', 'Posts'],
+                    ['8', 'Network accounts'],
                 ],
                 'twitter' => [
                     ['1.9K', 'Followers'],

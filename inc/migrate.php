@@ -112,6 +112,20 @@ function sh_migrate_to_6(array $s) {
     return $s;
 }
 
+function sh_migrate_to_7(array $s) {
+    $set = function ($path, $old, $new) use (&$s) {
+        $ref = &$s;
+        foreach ($path as $k) {
+            if (!is_array($ref) || !array_key_exists($k, $ref)) return;
+            $ref = &$ref[$k];
+        }
+        if ($ref == $old) $ref = $new;
+    };
+    $set(['receipts', 'stats', 'instagram', 2], ['Daily', 'Stories'], ['2', 'Broadcast channels']);
+    $set(['receipts', 'stats', 'tiktok', 2], ['Daily', 'Posts'], ['8', 'Network accounts']);
+    return $s;
+}
+
 function sh_maybe_migrate() {
     $version = (int) get_option('sh_schema_version', 0);
     if ($version >= SH_SCHEMA) return;
@@ -139,6 +153,14 @@ function sh_maybe_migrate() {
         if (is_array($cur) && $cur) {
             update_option('sh_settings_backup_v5', $cur, false);
             update_option('sh_settings', sh_migrate_to_6($cur));
+            sh_settings(true);
+        }
+    }
+    if ($version < 7) {
+        $cur = get_option('sh_settings', null);
+        if (is_array($cur) && $cur) {
+            update_option('sh_settings_backup_v6', $cur, false);
+            update_option('sh_settings', sh_migrate_to_7($cur));
             sh_settings(true);
         }
     }
