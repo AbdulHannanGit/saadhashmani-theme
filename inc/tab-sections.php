@@ -11,7 +11,7 @@ $subs = [
 ];
 $sub = sanitize_key($_GET['section'] ?? 'hero');
 if (!isset($subs[$sub])) $sub = 'hero';
-$platforms = ['google' => 'Google', 'instagram' => 'Instagram', 'facebook' => 'Facebook', 'tiktok' => 'TikTok', 'twitter' => 'X'];
+$platforms = ['instagram' => 'Instagram', 'facebook' => 'Facebook', 'tiktok' => 'TikTok', 'whatsapp' => 'WhatsApp'];
 ?>
 <input type="hidden" name="sh_current_section" value="<?php echo esc_attr($sub); ?>">
 <h2><?php esc_html_e('Sections', 'saadhashmani'); ?></h2>
@@ -159,7 +159,7 @@ case 'receipts':
     echo '<h4>' . esc_html__('Filter button labels', 'saadhashmani') . '</h4><div class="sh-grid">';
     foreach ($tab_platforms as $key => $name) sh_field_text("receipts.filter_labels.$key", $name, $rc['filter_labels'][$key] ?? '');
     echo '</div>';
-    $card_platforms = $platforms + ['whatsapp' => 'WhatsApp', 'telegram' => 'Telegram', 'podcast' => 'Podcast', 'press' => 'Press'];
+    $card_platforms = $platforms + ['telegram' => 'Telegram', 'podcast' => 'Podcast', 'press' => 'Press', 'twitter' => 'X', 'google' => 'Google'];
     foreach (['left' => __('Left column', 'saadhashmani'), 'right' => __('Right column', 'saadhashmani')] as $side => $title) {
         echo '<h4>' . esc_html($title) . '</h4>';
         sh_repeater("receipts.testimonials_$side", $rc["testimonials_$side"], function ($i, $c, $p) use ($card_platforms) {

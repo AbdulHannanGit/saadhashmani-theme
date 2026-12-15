@@ -152,6 +152,14 @@ function sh_migrate_to_9(array $s) {
     return $s;
 }
 
+function sh_migrate_to_10(array $s) {
+    // The X tab becomes a WhatsApp tab.
+    unset($s['receipts']['stats']['twitter'], $s['receipts']['filter_labels']['twitter']);
+    if (!isset($s['receipts']['stats']['whatsapp'])) $s['receipts']['stats']['whatsapp'] = [['144K+', 'Channel followers'], ['85K+', 'Crypto channel'], ['50K+', 'Forex channel']];
+    if (!isset($s['receipts']['filter_labels']['whatsapp'])) $s['receipts']['filter_labels']['whatsapp'] = 'WA';
+    return $s;
+}
+
 function sh_maybe_migrate() {
     $version = (int) get_option('sh_schema_version', 0);
     if ($version >= SH_SCHEMA) return;
@@ -203,6 +211,14 @@ function sh_maybe_migrate() {
         if (is_array($cur) && $cur) {
             update_option('sh_settings_backup_v8', $cur, false);
             update_option('sh_settings', sh_migrate_to_9($cur));
+            sh_settings(true);
+        }
+    }
+    if ($version < 10) {
+        $cur = get_option('sh_settings', null);
+        if (is_array($cur) && $cur) {
+            update_option('sh_settings_backup_v9', $cur, false);
+            update_option('sh_settings', sh_migrate_to_10($cur));
             sh_settings(true);
         }
     }

@@ -532,13 +532,13 @@ function sh_defaults() {
                     ['40.2M', 'Likes'],
                     ['8', 'Network accounts'],
                 ],
-                'twitter' => [
-                    ['1.9K', 'Followers'],
-                    ['2012', 'On X since'],
-                    ['Active', 'Threads'],
+                'whatsapp' => [
+                    ['144K+', 'Channel followers'],
+                    ['85K+', 'Crypto channel'],
+                    ['50K+', 'Forex channel'],
                 ],
             ],
-            'filter_labels' => ['instagram' => 'IG', 'facebook' => 'f', 'tiktok' => 'TT', 'twitter' => 'X'],
+            'filter_labels' => ['instagram' => 'IG', 'facebook' => 'f', 'tiktok' => 'TT', 'whatsapp' => 'WA'],
             'testimonials_left' => [],
             'testimonials_right' => [],
         ],
