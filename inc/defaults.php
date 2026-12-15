@@ -495,11 +495,6 @@ function sh_defaults() {
                     ['40M+', 'TikTok likes'],
                     ['540K+', 'Facebook community'],
                 ],
-                'google' => [
-                    ['4.9', 'Avg rating'],
-                    ['320+', 'Reviews'],
-                    ['98%', 'Positive'],
-                ],
                 'instagram' => [
                     ['892K+', 'Followers'],
                     ['69.8K+', 'Second account'],
@@ -521,7 +516,7 @@ function sh_defaults() {
                     ['Active', 'Threads'],
                 ],
             ],
-            'filter_labels' => ['google' => 'G', 'instagram' => 'IG', 'facebook' => 'f', 'tiktok' => 'TT', 'twitter' => 'X'],
+            'filter_labels' => ['instagram' => 'IG', 'facebook' => 'f', 'tiktok' => 'TT', 'twitter' => 'X'],
             'testimonials_left' => [
                 [
                     'platform' => 'tiktok',

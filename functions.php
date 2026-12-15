@@ -4,8 +4,8 @@
  */
 defined('ABSPATH') || exit;
 
-define('SH_VERSION', '3.2.2');
-define('SH_SCHEMA', 5);
+define('SH_VERSION', '3.2.3');
+define('SH_SCHEMA', 6);
 define('SH_DIR', get_template_directory());
 define('SH_URI', get_template_directory_uri());
 

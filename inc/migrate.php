@@ -106,6 +106,12 @@ function sh_migrate_to_5(array $s) {
     return $s;
 }
 
+function sh_migrate_to_6(array $s) {
+    if (isset($s['receipts']['stats']['google'])) unset($s['receipts']['stats']['google']);
+    if (isset($s['receipts']['filter_labels']['google'])) unset($s['receipts']['filter_labels']['google']);
+    return $s;
+}
+
 function sh_maybe_migrate() {
     $version = (int) get_option('sh_schema_version', 0);
     if ($version >= SH_SCHEMA) return;
@@ -120,11 +126,19 @@ function sh_maybe_migrate() {
         update_option('sh_settings', sh_migrate_to_4($saved));
         sh_settings(true);
     }
-    if ($version >= 3 && $version < 5) {
+    if ($version < 5) {
         $cur = get_option('sh_settings', null);
         if (is_array($cur) && $cur) {
             update_option('sh_settings_backup_v4', $cur, false);
             update_option('sh_settings', sh_migrate_to_5($cur));
+            sh_settings(true);
+        }
+    }
+    if ($version < 6) {
+        $cur = get_option('sh_settings', null);
+        if (is_array($cur) && $cur) {
+            update_option('sh_settings_backup_v5', $cur, false);
+            update_option('sh_settings', sh_migrate_to_6($cur));
             sh_settings(true);
         }
     }

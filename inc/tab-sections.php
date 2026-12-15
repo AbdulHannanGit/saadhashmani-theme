@@ -146,7 +146,8 @@ case 'receipts':
     sh_field_text('receipts.eyebrow', __('Eyebrow', 'saadhashmani'), $rc['eyebrow']);
     sh_field_text('receipts.heading', __('Heading', 'saadhashmani'), $rc['heading']);
     echo '<h4>' . esc_html__('Stats per filter', 'saadhashmani') . '</h4>';
-    foreach (array_merge(['all' => __('All (default view)', 'saadhashmani')], $platforms) as $key => $name) {
+    $tab_platforms = array_diff_key($platforms, ['google' => 1]);
+    foreach (array_merge(['all' => __('All (default view)', 'saadhashmani')], $tab_platforms) as $key => $name) {
         echo '<fieldset class="sh-fieldset"><legend>' . esc_html($name) . '</legend><div class="sh-grid">';
         for ($k = 0; $k < 3; $k++) {
             $st = $rc['stats'][$key][$k] ?? ['', ''];
@@ -156,7 +157,7 @@ case 'receipts':
         echo '</div></fieldset>';
     }
     echo '<h4>' . esc_html__('Filter button labels', 'saadhashmani') . '</h4><div class="sh-grid">';
-    foreach ($platforms as $key => $name) sh_field_text("receipts.filter_labels.$key", $name, $rc['filter_labels'][$key] ?? '');
+    foreach ($tab_platforms as $key => $name) sh_field_text("receipts.filter_labels.$key", $name, $rc['filter_labels'][$key] ?? '');
     echo '</div>';
     foreach (['left' => __('Left column', 'saadhashmani'), 'right' => __('Right column', 'saadhashmani')] as $side => $title) {
         echo '<h4>' . esc_html($title) . '</h4>';
