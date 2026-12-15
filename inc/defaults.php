@@ -513,9 +513,9 @@ function sh_defaults() {
             'heading' => 'Word of Mouth',
             'stats' => [
                 'all' => [
-                    ['1.1M+', 'TikTok followers'],
-                    ['40M+', 'TikTok likes'],
-                    ['540K+', 'Facebook community'],
+                    ['5M+', 'Combined reach'],
+                    ['400M+', 'Monthly impressions'],
+                    ['500K+', 'Student database'],
                 ],
                 'instagram' => [
                     ['892K+', 'Followers'],

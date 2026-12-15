@@ -160,6 +160,14 @@ function sh_migrate_to_10(array $s) {
     return $s;
 }
 
+function sh_migrate_to_11(array $s) {
+    // Default view: combined headline figures instead of the TikTok / Facebook trio (only if still unchanged).
+    if (isset($s['receipts']['stats']['all']) && $s['receipts']['stats']['all'] == [['1.1M+', 'TikTok followers'], ['40M+', 'TikTok likes'], ['540K+', 'Facebook community']]) {
+        $s['receipts']['stats']['all'] = [['5M+', 'Combined reach'], ['400M+', 'Monthly impressions'], ['500K+', 'Student database']];
+    }
+    return $s;
+}
+
 function sh_maybe_migrate() {
     $version = (int) get_option('sh_schema_version', 0);
     if ($version >= SH_SCHEMA) return;
@@ -219,6 +227,14 @@ function sh_maybe_migrate() {
         if (is_array($cur) && $cur) {
             update_option('sh_settings_backup_v9', $cur, false);
             update_option('sh_settings', sh_migrate_to_10($cur));
+            sh_settings(true);
+        }
+    }
+    if ($version < 11) {
+        $cur = get_option('sh_settings', null);
+        if (is_array($cur) && $cur) {
+            update_option('sh_settings_backup_v10', $cur, false);
+            update_option('sh_settings', sh_migrate_to_11($cur));
             sh_settings(true);
         }
     }
