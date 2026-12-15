@@ -216,6 +216,8 @@ function sh_view_data() {
             'eyebrow' => $s['receipts']['eyebrow'], 'heading' => $s['receipts']['heading'],
             'show_cards' => !empty($s['receipts']['show_cards']),
             'show_proof' => !empty($s['receipts']['show_proof']),
+            'labels' => (array) $s['receipts']['filter_labels'],
+            'stats_all' => array_values((array) ($s['receipts']['stats']['all'] ?? [])),
             'proof_left' => $proof['left'], 'proof_right' => $proof['right'],
             'left' => array_map('sh_resolve_card', (array) $s['receipts']['testimonials_left']),
             'right' => array_map('sh_resolve_card', (array) $s['receipts']['testimonials_right']),
